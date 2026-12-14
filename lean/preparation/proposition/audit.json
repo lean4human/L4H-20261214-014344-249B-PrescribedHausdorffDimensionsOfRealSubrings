@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零和一都属于 Set.Icc。分别用有理数在实数中的像与全体实数实现，补入这两点维持原开区间问法的真假。",
+      "clause": "dimension-range-en",
+      "conclusion": "每个满足成员条件的 a 都须有一个子环实现恰等于 a 的维数。一个未能实现的内部值足以否证其全称性。",
+      "definitions": "Set.Icc 在 ENNReal 上给出同时满足零为下界、一为上界的元素集合，可与普通实数的闭单位区间对应。",
+      "dependencies": "Set.Icc 的闭区间成员关系适用于 Mathlib 的 ENNReal 有序类型，与 dimH 返回的维数类型一致。",
+      "hypotheses": "区间成员条件约束每次全称实例，数值有限且非负。当前命题的前提中没有额外的集合论假设。",
+      "nonvacuity": "二分之一落在区间内部，且两个端点的见证维数各自固定，端点的存在性并不能履行这个内部实例。",
+      "quantifiers": "外层全称量词覆盖每个允许的维数 a。子环的存在量词在它的作用域内，所以见证可随 a 改变。",
+      "scope_and_credit": "Erdős 第 119 页先设严格中间维数。闭区间表述参照问题索引及固定的 Formal Conjectures parts.i，新增端点有无需额外假设的见证。https://users.renyi.hu/~p_erdos/1979-20.pdf#page=1 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/1154.lean#L44-L103",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 a 等于零处可选有理数的像，在 a 等于一处可选顶子环。顶子环是实数载集的全集，所以一端允许等于整条实数轴。",
+      "clause": "subring-witness-en",
+      "conclusion": "正向需要产生准确维数的见证。否证方向是目标的逻辑否定，可固定一个区间内的 a 并排除全部候选子环。",
+      "definitions": "Subring ℝ 规定实数子集含零和一且对加法、加法逆及乘法封闭。强制转型为 Set ℝ 后取载集维数。",
+      "dependencies": "目标只用 Mathlib 的子环结构、载集强制转型和 Hausdorff 维数定义。Formal Conjectures 固定提交的 parts.i 署名文件采用 Apache 2.0，声明体为 sorry，无法提供证明或否证。题仓 CI 须在相同冻结目标上给出正式的通过结论及同次所需产物。",
+      "hypotheses": "见证空间允许全部含单位元的实数子环。子域的载集可以成为见证，解析性与二进制交织封闭均未附加。",
+      "nonvacuity": "即便零与一各有见证，二分之一仍须找到一个具备乘法闭包且恰具该维数的实数子集。",
+      "quantifiers": "对每个已经选定的 a 量化一个 R。等号右侧的 a 由外层绑定，左右两边可在同一维数值域比较。",
+      "scope_and_credit": "Mauldin 2016 年期刊摘要报告连续统假设下对每个维数的子域构造，取其子环答完条件版本。Edgar–Miller 第 1122 页另记 Davies 未刊的连续统假设下子环构造。原稿的条件范围正确。https://doi.org/10.1017/S0305004116000207 https://doi.org/10.1090/S0002-9939-02-06653-4 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/1154.lean#L44-L103",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "中文闭区间方括号与双端点均可纳入。维数零的可数子环及维数一的实数全集在两个语言版本下都有效。",
+      "clause": "statement-zh",
+      "conclusion": "“维数为 α”表达精确相等。中文问句的肯定回答对应整个冻结命题成立，否定回答对应整个命题的否定。",
+      "definitions": "“实数子环”与“豪斯多夫维数”对应 Subring ℝ 和对载集应用 dimH。中文把维数放在子环名词之前，数学关系相同。",
+      "dependencies": "用指定的 KaTeX 0.19.1 实际渲染中文题面与假设六处公式，确认量词旁的闭区间、α 与实数子集记号的字形及顺序。其字符串与管理翻译和冻结稿逐字一致。",
+      "hypotheses": "维数在闭单位区间内选择，子环按中文假设含实数单位元，并用实数继承的标准欧氏度量。",
+      "nonvacuity": "中文问句要求覆盖每个区间元素，给出一个合适子环只完成一个维数实例。任何未实现的中间值会决定否证方向。",
+      "quantifiers": "中文的“对每个”在“是否存在”之前，与 Lean 先全称量化 a、再存在量化 R 的次序相同。",
+      "scope_and_credit": "中文题名与题面均指原文的子环分支。子域分支在固定上游另列 parts.ii。原稿仍按 Erdős 1979 年处的开放问题登记。https://users.renyi.hu/~p_erdos/1979-20.pdf#page=1 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/1154.lean#L44-L103",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可数性给出有理数像的维数零。标准欧氏直线的 Hausdorff 维数是一，确保选顶子环可以完成上端点。",
+      "clause": "euclidean-metric-en",
+      "conclusion": "等式比较欧氏度量下真实载集的 Hausdorff 维数与 a。仅控制测度为零、拓扑稠密或具有某个维数上界均不足以给出等式。",
+      "definitions": "dimH 对实数载集使用实数的标准度量实例。Hausdorff 维数取测度临界指数，结果类型为 ENNReal。",
+      "dependencies": "固定的 Mathlib Hausdorff 源码显示 dimH 只要求底空间的 EMetricSpace 结构。定义在底空间上使用 Borel σ 代数，应用于任意子集。",
+      "hypotheses": "稿件声明欧氏度量。目标要求的子环可以是任意实数子环，使用 Borel 空间构造维数不会给载集增加 Borel 或解析前提。",
+      "nonvacuity": "维数在本度量下能区分可数的有理数像与实数全集。这两个实际子环的不同值验证了端点定义的可用性。",
+      "quantifiers": "度量统一固定在实数的标准结构上，每个候选子环沿其载集继承这一个度量，量词没有另选度量的自由。",
+      "scope_and_credit": "Edgar–Miller 定理 1 与第 1124 页备注只给 Borel 或解析子环结论，非全空间的此类子环维数为零。Wang 的 arXiv v2 定理 1.1 只处理二进制交织封闭子环，推论 1.2 另处理图灵理想及其关联子域。两条引文都不排除一般子环实现中间维数。https://doi.org/10.1090/S0002-9939-02-06653-4 https://arxiv.org/html/2608.18955v2#S1.Thmthm1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有理数的像包含实数一且是可数子环，仍实现零。实数全集同样含一且实现维数一。",
+      "clause": "ring-unit-zh",
+      "conclusion": "加入单位元后载集是 S 的整数平移之并。每个平移是等距变换，可数并的维数是各项维数的上确界。因此能以相同维数替换任何无单位元见证。",
+      "definitions": "R 的单位元是环境 ℝ 中的同一个实数一。整数倍通过加法和加法逆形成，故实数整数像在每个此类子环内。",
+      "dependencies": "Mathlib 的 Subring 提供 one_mem、加法逆与乘法闭包。比较原问的两种单位元约定只须用加法闭包、平移不变性与可数并稳定性。",
+      "hypotheses": "原文写 ring，未指定单位元约定。若允许无单位元子环 S，则 S 加实数中的整数像含一。乘法展开确认它仍为子环，因为交叉项都是 S 中元素的整数倍。",
+      "nonvacuity": "含一条件允许有理数像及实数全集。候选允许是实数的真子环，整个量词并未被迫只取顶子环。",
+      "quantifiers": "每个允许的 a 所选的 R 都须满足子环的结构字段，因而单位元条件对每个存在见证生效。",
+      "scope_and_credit": "Erdős 原文的子环表述未声明单位元。当前双语假设采用与 Lean 一致的约定，而且上述构造在两个约定之间保持存在性。Wang v2 定理 1.1 明说可无单位元，其交织假设仍必须具备。https://users.renyi.hu/~p_erdos/1979-20.pdf#page=1 https://arxiv.org/html/2608.18955v2#S1.Thmthm1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "维数零由可数的有理数子环得到，维数一由全实数得到。固定上游第 91 至 103 行给出对应的子域端点见证，子域载集可直接作为子环载集。",
+      "clause": "endpoints-zh",
+      "conclusion": "在两个端点分别满足存在性后，证明所有中间值的存在性即可证明全目标。否证必有一个中间值的存在性失败。",
+      "definitions": "闭区间含两个等号边界。维数零和一都是 ENNReal 的有限元素，分别与原稿中的实数端点同义。",
+      "dependencies": "固定 Mathlib 源码的 dimH_countable 给零维结论，固定上游维数一端点使用 Real.dimH_univ。它们与整个实数的标准度量对应。",
+      "hypotheses": "区间只对 a 加数值限制。端点见证沿用原稿规定的欧氏度量与含单位元条件，和中间值使用同一套条件。",
+      "nonvacuity": "维数零的见证可取无限且稠密的可数子环，维数一的见证可取整个实数域。允许的内部候选值包括二分之一，端点不耗尽量词范围。",
+      "quantifiers": "全称参数 a 取 Icc 里的所有值。端点与内部元素处在同一个全称绑定内，因此每个端点都需要自己的存在见证。",
+      "scope_and_credit": "Peng、Wu、Yu 的 arXiv v2 定理 6.5(1) 在 ZF 加强图灵决定性下给出闭子集维数逼近。Lin 的 2026 年 7 月 20 日论坛帖在该前提下从正维子环取正维闭子集，由整系数多项式像的可数并生成解析子环，再依 Edgar–Miller 推得它等于实数。这个条件论证排除所有中间维数，给出条件否定方向。连续统假设下的构造给出条件肯定方向。材料没有同一无额外假设目标的可引用已核验证明，本站结论以题仓对应提交的正式回执为准。https://arxiv.org/pdf/2107.10470v2#page=12 https://doi.org/10.1090/S0002-9939-02-06653-4 https://www.erdosproblems.com/forum/thread/1154/proof-claims#proof-claim-92 https://doi.org/10.1017/S0305004116000207",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "73e1d524b0c1f95e141507f0becf554eac6a9976c316d7a25cfec89c75e9490c",
+  "repository": "lean4human/L4H-20261214-014344-249B-PrescribedHausdorffDimensionsOfRealSubrings",
+  "reviewer_operation": "site-review-mEAzk11RWOYsxaekg9Fa8hwkojd65GFM2TyrrbHxbcQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已独立对照 Erdős 1979 年印本第 119 页第三段和第 120 页。第三段明确把维数参数绑定在严格介于零和一之间，末句写出构造环或域尚未成功。前一段的连续统假设以及后文证明属于 Hartman 的测度和纲问题。本条保留其子环分支的全部中间维数并补入两个直接可实现的端点。对原文可能采用的无单位元约定，加入整数所得子环是原载集的可数个整数平移之并，故子环存在性等价。1966 年文首回顾的 Volkmann 1960 年问题只问是否存在中间维数的实子域，1966 年定理 1 证明的是加法子群。本站登记 Paul Erdős、来源年 1979 和 open-question 与所录分支相符。修订 3 的原稿和 Lean 文件逐字吻合冻结提交的两份 blob，Lean 文件的 SHA-256 吻合审核坐标。以 KaTeX 0.19.1 严格模式对管理记录解码后的双语题面和假设逐式渲染，十二处公式的次序、α、区间方括号、包含符号、实数双线体及数字一均已核对，实际字符串与冻结原稿对应段一致。现有引文均按其假设或对象使用。https://users.renyi.hu/~p_erdos/1979-20.pdf#page=1 https://users.renyi.hu/~p_erdos/1966-02.pdf#page=1",
+  "source_digest": "4edc53ea42b7ea5ab49aa7c4dfe4572c7269eda230bd9c769c4148575eb57667",
+  "target_id": "proposition"
+}
