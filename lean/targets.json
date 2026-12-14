@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-014344-249B-PrescribedHausdorffDimensionsOfRealSubrings",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8918eeb68501e774013787e83005e6c53fc4139f714fcb39b239bf0e4de69be5",
+      "source": {
+        "revision": "5856c104746907f44ffed16eb0106439b02d8a6c",
+        "path": "README.md",
+        "sha256": "1e726ba3026740ad221c2d568e9dd469a08fcb07e221129b052500eacaf99634",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some remarks on subgroups of real numbers, Colloquium Mathematicum 42 (1979), printed p. 119, third body paragraph, final sentence, subring clause.",
+        "prior_credit": "Erdős and Bodo Volkmann proved the additive-subgroup result in 1966 and cited Volkmann's 1960 question on subfields of intermediate dimension. Mauldin proved the subfield and hence subring existence statements under the continuum hypothesis, building on Roy Davies's approach. Edgar and Miller proved the dichotomy for analytic subrings."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every $\\alpha\\in[0,1]$, does there exist a subring $R\\subseteq\\mathbb{R}$ of Hausdorff dimension $\\alpha$?",
+          "title": "Prescribed Hausdorff dimensions of real subrings",
+          "value": "Formalizing this question fixes the closure properties of the candidate rings and makes the existence claim precise for each dimension of the closed unit interval."
+        },
+        "zh": {
+          "statement": "对每个 $\\alpha\\in[0,1]$，是否存在豪斯多夫维数为 $\\alpha$ 的实数子环 $R\\subseteq\\mathbb{R}$？",
+          "title": "实数子环的豪斯多夫维数能否任意指定",
+          "value": "形式化明确子环须满足的封闭条件，并精确表示对闭区间内每个维数的存在性要求。"
+        }
+      }
+    }
+  }
 }
