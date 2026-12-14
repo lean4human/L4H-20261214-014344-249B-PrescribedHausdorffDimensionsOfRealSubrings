@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $\\alpha\\in[0,1]$,",
+      "id": "dimension-range-en",
+      "lean_fragment": "∀ a ∈ Set.Icc (0 : ENNReal) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a subring $R\\subseteq\\mathbb{R}$ of Hausdorff dimension $\\alpha$?",
+      "id": "subring-witness-en",
+      "lean_fragment": "∃ R : Subring ℝ, dimH (R : Set ℝ) = a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个 $\\alpha\\in[0,1]$，是否存在豪斯多夫维数为 $\\alpha$ 的实数子环 $R\\subseteq\\mathbb{R}$？",
+      "id": "statement-zh",
+      "lean_fragment": "∀ a ∈ Set.Icc (0 : ENNReal) 1, ∃ R : Subring ℝ, dimH (R : Set ℝ) = a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Measure Hausdorff dimension using the Euclidean metric inherited from $\\mathbb{R}$.",
+      "id": "euclidean-metric-en",
+      "lean_fragment": "dimH (R : Set ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "子环含实数的乘法单位元 $1$。",
+      "id": "ring-unit-zh",
+      "lean_fragment": "R : Subring ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "区间 $[0,1]$ 包含两个端点。",
+      "id": "endpoints-zh",
+      "lean_fragment": "Set.Icc (0 : ENNReal) 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9368759deb5cbd7ae0a781d77884456426376e95",
+  "reading": {
+    "en": {
+      "contribution": "This formalization specifies the Euclidean Hausdorff dimension of unital real subrings and makes the ring witness depend on the chosen dimension. It includes the two directly attainable endpoints.",
+      "credit": "Paul Erdős stated the subring and subfield questions in 1979 after recalling his additive-subgroup theorem with Bodo Volkmann. Roy Davies obtained the subring construction under the continuum hypothesis, and R. Daniel Mauldin extended the construction to subfields. G. A. Edgar and Chris Miller established the dichotomy for analytic subrings.",
+      "motivation": "Additive subgroups can realize every prescribed Hausdorff dimension. Requiring closure under multiplication raises the same existence question for a more constrained class of sets.",
+      "statement": "For every $\\alpha\\in[0,1]$, does there exist a subring $R\\subseteq\\mathbb{R}$ of Hausdorff dimension $\\alpha$?",
+      "title": "Prescribed Hausdorff dimensions of real subrings"
+    },
+    "zh": {
+      "contribution": "这项形式化用欧氏度量定义实数含单位元子环的豪斯多夫维数，让子环见证随指定维数选取，并纳入两个可直接实现的端点。",
+      "credit": "保罗·埃尔德什在 1979 年回顾他与博多·福尔克曼的加法子群定理后写下子环与子域问题。罗伊·戴维斯在连续统假设下构造了子环，R. 丹尼尔·莫尔丁将构造推进到子域。G. A. 埃德加与克里斯·米勒证明了解析子环的二分结论。",
+      "motivation": "实数加法子群可以实现每个指定的豪斯多夫维数。再要求乘法封闭后，能否仍实现每个维数，是本题要回答的问题。",
+      "statement": "对每个 $\\alpha\\in[0,1]$，是否存在豪斯多夫维数为 $\\alpha$ 的实数子环 $R\\subseteq\\mathbb{R}$？",
+      "title": "实数子环的豪斯多夫维数能否任意指定"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-014344-249B-PrescribedHausdorffDimensionsOfRealSubrings",
+  "review_scope": {
+    "boundary_cases": "有理数在实数中的像是可数含幺子环，维数为零。顶子环的载集为整条实数直线，维数为一。故原文的中间维数是全称命题中尚待回答的部分。",
+    "correspondence": {
+      "conclusion": "正向命题要求每个允许的 a 各有一个载集维数恰等于 a 的实数子环。否证可给出一个允许的 a，证明每个实数子环的载集维数都与它不同。",
+      "correspondence": "两个端点分别由有理数子环与全体实数实现，所以闭区间目标等价于原问的开区间版本。若原文允许无单位元子环，可加上整数形成含单位元子环。整数平移保持维数，可数并取维数上确界，故维数保持。",
+      "definitions": "Lean 的 Subring ℝ 表示含实数单位元、对加法、加法逆与乘法封闭的实数子集。dimH 作用于该子环的载集，以 ℝ 的标准欧氏度量计算 Hausdorff 维数。",
+      "hypotheses": "选取的 a 须属于 ENNReal 中的闭区间 Set.Icc 0 1。子环的单位元与封闭性是类型内含条件。目标允许任意这样的子环，包括非 Borel、非解析的子环。",
+      "reviewer": "site-review-mEAzk11RWOYsxaekg9Fa8hwkojd65GFM2TyrrbHxbcQ",
+      "scope": "第 119 页在同一段并列子环与子域。这里审核 parts.i，子域结果可经忘却求逆封闭得到子环见证。前一段的连续统假设用于 Hartman 的测度与纲问题。原文按 research-paper、open-question 登记，几何测度论对应 Hausdorff 维数，集合论对应相关的额外公理与正则性问题。https://users.renyi.hu/~p_erdos/1979-20.pdf#page=1",
+      "source_statement": "Erdős 1979 年刊本第 119 页正文第三段先回顾每个严格介于零和一之间的维数都有实数加法子群实现，末句陈述构造同维数的环或域仍未成功。本条对应子环分支。固定的 Erdős Problem 1154 索引及 Formal Conjectures 的 parts.i 采用闭区间。https://users.renyi.hu/~p_erdos/1979-20.pdf#page=1 https://www.erdosproblems.com/1154 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/1154.lean#L44-L103"
+    },
+    "dependencies": "Target.lean 只导入 Mathlib。目标用到 Subring、Set.Icc 和在实数环境上的 dimH。上游同形声明是固定提交中的题目登记。题仓的目标准入检查及同一冻结目标的证明方向回执由正式 CI 产生。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/1154.lean#L44-L103",
+    "domains": "a 位于非负扩展实数 ENNReal 的闭单位区间。上界一排除了无穷大，下界零与维数的值域一致，区间和通常实数的闭单位区间顺序对应。R 的载集是实数集。",
+    "nonvacuity": "闭区间含零、二分之一和一，量词对中间维数也产生实际义务。对两个不同维数，单个子环的维数不能同时满足两条相异的等式。",
+    "preparer": "site-publication-9368759deb5cbd7ae0a781d77884456426376e95",
+    "reviewer": "site-review-mEAzk11RWOYsxaekg9Fa8hwkojd65GFM2TyrrbHxbcQ",
+    "source_sha256": "4edc53ea42b7ea5ab49aa7c4dfe4572c7269eda230bd9c769c4148575eb57667",
+    "target_digest": "8918eeb68501e774013787e83005e6c53fc4139f714fcb39b239bf0e4de69be5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Some remarks on subgroups of real numbers, Colloquium Mathematicum 42 (1979), printed p. 119, third body paragraph, final sentence, subring clause.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Bodo Volkmann proved the additive-subgroup result in 1966 and cited Volkmann's 1960 question on subfields of intermediate dimension. Mauldin proved the subfield and hence subring existence statements under the continuum hypothesis, building on Roy Davies's approach. Edgar and Miller proved the dichotomy for analytic subrings.",
+    "revision": "9368759deb5cbd7ae0a781d77884456426376e95",
+    "sha256": "4edc53ea42b7ea5ab49aa7c4dfe4572c7269eda230bd9c769c4148575eb57667"
+  },
+  "source_digest": "4edc53ea42b7ea5ab49aa7c4dfe4572c7269eda230bd9c769c4148575eb57667",
+  "sources": {
+    "README.md": {
+      "sha256": "4edc53ea42b7ea5ab49aa7c4dfe4572c7269eda230bd9c769c4148575eb57667"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ a ∈ Set.Icc (0 : ENNReal) 1, ∃ R : Subring ℝ, dimH (R : Set ℝ) = a\n)\n",
+    "state": "preparing",
+    "target_digest": "8918eeb68501e774013787e83005e6c53fc4139f714fcb39b239bf0e4de69be5"
+  },
+  "target_id": "proposition"
+}
